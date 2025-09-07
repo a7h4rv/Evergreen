@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dadi's Kitchen</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bs-primary: #FF9933;
+            --bs-primary-rgb: 255, 153, 51;
+            --bs-success: #3B5323;
+            --bs-success-rgb: 59, 83, 35;
+            --bs-body-bg: #FFF8E1;
+            --bs-body-color: #4E342E;
+            --bs-link-color: #4E342E;
+            --bs-link-hover-color: #000;
+            --bs-border-color: #d1c8b3;
+        }
+
+        body {
+            padding-top: 56px;
+            background-image: url("./assets/background.png");
+        }
+
+        .navbar.bg-primary {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
+        }
+
+        .icon {
+            transform: translateY(-3px);
+            padding-right: 2px;
+        }
+
+        .offcanvas .nav-link {
+            color: var(--bs-body-color);
+        }
+
+        .offcanvas .nav-link.active {
+            font-weight: bold;
+            color: var(--bs-body-color);
+        }
+
+        .dropdown-item:hover {
+            background-color: #e9e2d4;
+        }
+
+        .form-control::placeholder {
+            color: var(--bs-body-color);
+            opacity: 0.7;
+        }
+
+        .form-control {
+            background-color: var(--bs-body-bg);
+            border-color: var(--bs-border-color);
+            color: var(--bs-body-color);
+        }
+
+        .form-control:focus {
+            background-color: var(--bs-body-bg);
+            color: var(--bs-body-color);
+        }
+
+        /* === FLOATING CART BUTTON === */
+        .floating-cart-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--bs-success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .floating-cart-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-cart-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        /* === CSS ANIMATION STYLES === */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .scrolling-content {
+            display: inline-block;
+            animation: scroll 40s linear infinite;
+            font-size: 0;
+        }
+
+        .scrolling-content img {
+            height: 30px;
+            vertical-align: bottom;
+            opacity: 0.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .marquee-container:hover .scrolling-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img width="24" height="24" src="https://img.icons8.com/material-outlined/24/FFFFFF/spinach.png"
+                    alt="spinach" class="icon" />
+                Dadi's Kitchen
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Offcanvas Menu is now outside the navbar for correct functionality -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Confused click here</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Goodies
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <form class="d-flex mt-3" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="btn btn-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="marquee-container">
+        <div class="scrolling-content">
+            <span>
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+            </span>
+            <span>
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+                <img src="./assets/312 Warli Painting Stock Photos, High-Res Pictures, and Images - Getty Images.jpeg"
+                    alt="Decorative graphic">
+            </span>
+        </div>
+    </div>
+
+    <div class="px-4 py-5 my-5 text-center bg-black bg-opacity-50">
+        <img class="d-block mx-auto mb-4" src="https://img.icons8.com/material-outlined/24/FFFFFF/spinach.png" alt=""
+            width="50" height="50">
+        <h1 class="display-5 fw-bold text-primary">Daddi's Kitchen</h1>
+        <div class="col-lg-6 mx-auto text-primary">
+            <h2 class="lead mb-4 text-white " >Welcome to Dadi's Kitchen , we are a communiti organization working with our 50+ dadi's to create a legacy of the authentic taste of Maharashtrian food to each and every corner of Maharashtra ,dai's kithen focuces over taste than Rapid Delivery , which is Dadi Approved -"taste and satisfaction always wins". Enjoy the dadi's mouth-watering dishes!!</h2>
+        </div>
+    </div>
+
+    <div id="carouselExampleCaptions" class="carousel slide">
+        <div class="carousel-indicators ">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+           
+            
+        </div>
+        <div class="carousel-inner" id="carousels">
+            <div class="carousel-item active">
+                <img src="./assets/gran2.jpeg" class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Enjoy Taste of Maharashtra</h5>
+                    <p><i> Food isn't just about eating energy. It's an experience. </i></p>
+                </div>
+            </div>
+            
+            
+        </div>
+
+        
+    </div>
+
+    <!-- Floating Cart Button -->
+    <a href="#" class="floating-cart-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+            <path
+                d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z" />
+        </svg>
+    </a>
+
+    <div class="container">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/0.jpeg" >
+                        <title>Placeholder</title>
+                        <rect width="100%" height="100%" fill="#55595c"></rect>
+                        <text class="text-secondary x="50%" y="50%" fill="#eceeef" dy=".3em">MODAK</text>
+                    <div class="card-body">
+                        <p class="card-text">A sweet steamed dumpling with a soft, warm filling of coconut and sugar inside.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button"
+                                    class="btn btn-sm btn-secondary">View</button> <button type="button"
+                                    class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                    <div class="card shadow-sm"> <img src="./assets/1.jpeg" >
+                            <title>Placeholder</title>
+                            <rect width="100%" height="100%" fill="#55595c"></rect>
+                            <text class="text-secondary x="50%" y="50%" fill="#eceeef" dy=".3em">CHAKLI</text>
+                        <div class="card-body">
+                            <p class="card-text">A deep-fried, crunchy spiral snack made from rice flour and savory spices.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group"> <button type="button"
+                                        class="btn btn-sm btn-secondary">View</button> <button type="button"
+                                        class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                    class="text-body-secondary">9 mins</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/2.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">KARANJI</text>
+                    <div class="card-body">
+                        <p class="card-text">A crispy pastry pocket, shaped like a half-moon and filled with sweet coconut.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/3.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">LADOO</text>
+                    <div class="card-body">
+                        <p class="card-text">A round, very sweet ball treat made from flour, sugar, and rich ghee.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/4.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">MISAL</text>
+                    <div class="card-body">
+                        <p class="card-text">A spicy sprout curry topped with crunchy snacks and served with soft bread rolls.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/5.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">PURAN POLI</text>
+                    <div class="card-body">
+                        <p class="card-text">A soft flatbread stuffed with a sweet, rich filling made from lentils and sugar.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/6.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">SHANKARPALI</text>
+                    <div class="card-body">
+                        <p class="card-text">A crispy, diamond-shaped snack that is fried and often lightly sweetened.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/7.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">MODAK</text>
+                    <div class="card-body">
+                        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to
+                            additional content. This content is a little bit longer.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/8.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">SOLKADHI</text>
+                    <div class="card-body">
+                        <p class="card-text">A refreshing pink drink made from creamy coconut milk and a tangy fruit called kokum.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/9.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="100%" height="100%" fill="#55595c"></rect>
+                    <text class="text-secondary x=" 50%" y="50%" fill="#eceeef" dy=".3em">ALU VADI</text>
+                    <div class="card-body">
+                        <p class="card-text">Rolled leaves coated in spiced paste, which are then steamed or fried until firm.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group"> <button type="button" class="btn btn-sm btn-secondary">View</button> <button
+                                    type="button" class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                class="text-body-secondary">9 mins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow-sm"> <img src="./assets/10.jpeg">
+                    <title>Placeholder</title>
+                    <rect width="10%" height="10%" fill="#55595c"></rect>
+                    <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0"
+                        aria-valuemax="100">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 75%"></div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Dadi is busy making delicious food for us ! <br>you can help dadi ^.^</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary bg-primary" type="button">Make dadi a chai!!?</button>
+                        
+                    </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    
+    
+        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-3 border-top bg-primary">
+            <div class="col-md-4 d-flex align-items-center"> <a href="/"
+                    class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Bootstrap"> <img width="24" height="24" src="https://img.icons8.com/material-outlined/24/FFFFFF/spinach.png" alt="spinach"
+                        class="icon-1" /> </a> <span class="mb-3 mb-md-0 text-white">Granny's Kitchen</span> </div>
+        </footer>
+   
+
+    
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
